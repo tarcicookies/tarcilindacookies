@@ -115,16 +115,18 @@
     const DEFAULT_WA = '5583999999999';
 
     const PRODUCTS = [
-      // Cookies (90g massa + 30g recheio)
+      // Cookie tradicional (sem recheio, apenas gotas)
       {
         id: 'chocochips',
         category: 'tradicionais',
-        badge: '90g massa + 30g recheio',
+        badge: '90g massa',
         name: 'chocochips',
         price: 9.0,
-        description: 'cookie tradicional amanteigado com gotas de chocolate (90g de massa e 30g de recheio).',
+        description: 'cookie tradicional amanteigado com gotas de chocolate (90g de massa).',
         image: ''
       },
+
+      // Cookies recheados (90g massa + 30g recheio)
       {
         id: 'cacau-black-maracuja',
         category: 'recheados',
@@ -177,7 +179,7 @@
         category: 'latas',
         badge: 'lata • ~200g massa + 100g recheio',
         name: 'lata cookie nutella',
-        price: 40.0,
+        price: 38.0,
         description: 'lata cookie metalizada com aproximadamente 200g de massa e 100g de recheio de nutella.',
         image: ''
       },
@@ -198,11 +200,32 @@
         price: 42.0,
         description: 'lata cookie metalizada com aproximadamente 200g de massa e 100g de recheio de biscoff.',
         image: ''
+      },
+
+      // Tortas cookie inteiras (20 cm • aprox. 10 fatias)
+      {
+        id: 'torta-brigadeiro',
+        category: 'tortas',
+        badge: '20 cm • aprox. 10 fatias',
+        name: 'torta cookie brigadeiro',
+        price: 95.0,
+        description: 'torta cookie inteira de 20 cm de diâmetro com recheio de brigadeiro; rende aprox. 10 fatias.',
+        image: ''
+      },
+      {
+        id: 'torta-nutella',
+        category: 'tortas',
+        badge: '20 cm • aprox. 10 fatias',
+        name: 'torta cookie nutella',
+        price: 115.0,
+        description: 'torta cookie inteira de 20 cm de diâmetro com recheio de nutella; rende aprox. 10 fatias.',
+        image: ''
       }
     ];
 
     const CATEGORIES = [
       { id: 'todos', label: 'todos' },
+      { id: 'tortas', label: 'tortas inteiras' },
       { id: 'latas', label: 'latas metalizadas' },
       { id: 'recheados', label: 'recheados' },
       { id: 'tradicionais', label: 'tradicionais' }
