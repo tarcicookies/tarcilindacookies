@@ -68,7 +68,7 @@
   <footer class="border-t border-espresso/10 bg-creamDark mt-12">
     <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-espressoSoft">
       <p class="lowercase">tarcilinda cookies • joão pessoa</p>
-      <button id="open-admin" class="underline hover:text-espresso lowercase">modo admin / editar whatsapp</button>
+      <p class="lowercase">pagamento via pix • encomendas pelo whatsapp</p>
     </div>
   </footer>
 
@@ -100,22 +100,8 @@
     </div>
   </div>
 
-  <!-- Modal simples de WhatsApp -->
-  <div id="admin-modal" class="fixed inset-0 bg-black/40 hidden z-50 items-center justify-center p-4">
-    <div class="bg-cream rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl">
-      <h3 class="font-serif text-2xl lowercase">configurar whatsapp</h3>
-      <p class="text-xs text-espressoSoft">use o formato com código do país + DDD + número (ex.: 5583999999999).</p>
-      <input id="whatsapp-input" type="text" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2 text-sm" />
-      <div class="flex justify-end gap-2">
-        <button id="close-admin" class="px-4 py-2 text-sm underline lowercase">cancelar</button>
-        <button id="save-whatsapp" class="bg-espresso text-cream px-4 py-2 rounded-full text-sm lowercase">salvar</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_WA_KEY = 'tarcilinda_whatsapp';
-    const DEFAULT_WA = '5583999999999';
+    const DEFAULT_WA = '5583981311407';
 
     const PRODUCTS = [
       // Cookie tradicional (sem recheio, apenas gotas)
@@ -387,7 +373,7 @@
 
     document.getElementById('checkout-whatsapp').addEventListener('click', () => {
       if (!cart.length) return;
-      const wa = (localStorage.getItem(STORAGE_WA_KEY) || DEFAULT_WA).replace(/\D/g, '');
+      const wa = DEFAULT_WA.replace(/\D/g, '');
       const name = document.getElementById('customer-name').value.trim() || 'cliente';
       const delivery = document.getElementById('delivery-type').value;
       const lines = cart.map((i) => `- ${i.qty}x ${i.name} (${formatBRL(i.price * i.qty)})`).join('\n');
@@ -396,22 +382,6 @@
         `olá! sou ${name} e quero fazer meu pedido na tarcilinda cookies:\n\n${lines}\n\ntotal: ${total}\nmodalidade: ${delivery}\npagamento: pix`
       );
       window.open(`https://wa.me/${wa}?text=${msg}`, '_blank');
-    });
-
-    document.getElementById('open-admin').addEventListener('click', () => {
-      document.getElementById('whatsapp-input').value = localStorage.getItem(STORAGE_WA_KEY) || DEFAULT_WA;
-      document.getElementById('admin-modal').classList.remove('hidden');
-      document.getElementById('admin-modal').classList.add('flex');
-    });
-    document.getElementById('close-admin').addEventListener('click', () => {
-      document.getElementById('admin-modal').classList.add('hidden');
-      document.getElementById('admin-modal').classList.remove('flex');
-    });
-    document.getElementById('save-whatsapp').addEventListener('click', () => {
-      const val = document.getElementById('whatsapp-input').value.replace(/\D/g, '');
-      if (val) localStorage.setItem(STORAGE_WA_KEY, val);
-      document.getElementById('admin-modal').classList.add('hidden');
-      document.getElementById('admin-modal').classList.remove('flex');
     });
 
     renderFilters();
