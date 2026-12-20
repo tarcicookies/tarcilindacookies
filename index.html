@@ -140,11 +140,11 @@
        {
         id: "brigadeiro",
         nome: "brigadeiro",
-        categoria: "tradicionais",
+        categoria: "recheados",
         peso: "90g massa + 30g brigadeiro",
         descricao: "massa tradicional de baunilha com recheio de brigadeiro meio amargo.",
-        preco: 9.00,
-        foto: "Gemini_Generated_Image (7).jpeg",
+        preco: 15.00,
+        foto: "Gemini_Generated_Image (5).jpeg",
         disponivel: false
       },
       {
@@ -268,23 +268,18 @@
         : produtos.filter(p => p.categoria === categoriaAtiva);
 
       container.innerHTML = lista.map(item => `
-        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#3E2723]/10 flex flex-col ${item.disponivel ? "" : "opacity-65"}">
+    container.innerHTML = lista.map(item => `
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#3E2723]/10 flex flex-col">
           <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F5EFEA]">
             <img
-              src="${encodeURI(item.foto)}"
+              src="${montarUrlFoto(item.foto)}"
               alt="${item.nome}"
-              loading="lazy"
-              onerror='fallbackImagem(this, "${item.foto}")'
-              class="w-full h-full object-cover ${item.disponivel ? "" : "grayscale"}"
+              data-arquivo="${item.foto}"
+              class="foto-produto w-full h-full object-cover"
             />
             <span class="absolute top-3 left-3 bg-[#FDF8F5]/95 text-[#3E2723] text-[11px] font-medium px-2.5 py-1 rounded-full shadow-sm">
               ${item.peso}
             </span>
-            ${!item.disponivel ? `
-              <span class="absolute bottom-3 left-3 bg-[#3E2723]/90 text-[#FDF8F5] text-[11px] font-medium px-3 py-1 rounded-full">
-                indisponível na semana
-              </span>
-            ` : ""}
           </div>
 
           <div class="p-5 flex flex-col flex-1 justify-between">
@@ -308,9 +303,10 @@
               <button
                 type="button"
                 disabled
-                class="w-full bg-[#3E2723]/15 text-[#3E2723]/55 text-xs font-medium py-2.5 rounded-full cursor-not-allowed"
+                aria-disabled="true"
+                class="w-full bg-[#3E2723]/15 text-[#3E2723]/65 text-xs font-medium py-2.5 rounded-full cursor-not-allowed"
               >
-                fora da fornada da semana
+                indisponivel na fornada dessa semana
               </button>
             `}
           </div>
