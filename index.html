@@ -96,6 +96,8 @@
 
   <script>
     const WHATSAPP_NUMERO = "5583981311407";
+    // Se as fotos estiverem numa subpasta (ex.: "fotos/"), altere aqui. Se estiverem na raiz, deixe "".
+    const PASTA_FOTOS = "";
 
     const categorias = [
       { id: "todos", label: "todos" },
@@ -127,7 +129,7 @@
         foto: "Gemini_Generated_Image_3833391d9ae09501.jpeg",
         disponivel: true
       },
-       {
+      {
         id: "red-velvet",
         nome: "red velvet",
         categoria: "recheados",
@@ -137,7 +139,7 @@
         foto: "Gemini_Generated_Image_7224b6ec274ee388.jpeg",
         disponivel: true
       },
-       {
+      {
         id: "brigadeiro",
         nome: "brigadeiro",
         categoria: "recheados",
@@ -211,7 +213,7 @@
         id: "torta-nutella",
         nome: "torta cookie de nutella (20 cm)",
         categoria: "tortas",
-        peso: "~700g massa + 400g nutella",
+        peso: "~650g massa + 350g nutella",
         descricao: "massa tradicional e recheio generoso de Nutella. sob encomenda.",
         preco: 115.00,
         foto: "Gemini_Generated_Image_7224b6ec274ee388.jpeg",
@@ -224,18 +226,8 @@
 
     const formatarPreco = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-    
-    function fallbackImagem(img, nomeOriginal) {
-      if (!img.dataset.tentouJpeg && nomeOriginal.endsWith(".jpg")) {
-        img.dataset.tentouJpeg = "true";
-        img.src = encodeURI(nomeOriginal.replace(/\.jpg$/i, ".jpeg"));
-      } else {
-        img.parentElement.innerHTML = `
-          <div class="w-full h-full flex items-center justify-center text-[#3E2723]/50 font-serif-title text-2xl">
-            foto em breve
-          </div>
-        `;
-      }
+    function montarUrlFoto(arquivo) {
+      return encodeURI(`${PASTA_FOTOS}${arquivo}`);
     }
 
     function renderFiltros() {
@@ -267,7 +259,7 @@
         ? produtos
         : produtos.filter(p => p.categoria === categoriaAtiva);
 
-    container.innerHTML = lista.map(item => `
+      container.innerHTML = lista.map(item => `
         <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#3E2723]/10 flex flex-col">
           <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F5EFEA]">
             <img
@@ -311,9 +303,28 @@
           </div>
         </article>
       `).join("");
+
+      document.querySelectorAll("img.foto-produto").forEach(img => {
+        img.addEventListener("error", () => {
+          const arquivo = img.dataset.arquivo;
+          if (!img.dataset.tentouJpg && /\.jpeg$/i.test(arquivo)) {
+            img.dataset.tentouJpg = "true";
+            img.src = montarUrlFoto(arquivo.replace(/\.jpeg$/i, ".jpg"));
+            return;
+          }
+          console.warn("Imagem não encontrada no GitHub Pages:", img.src);
+          img.parentElement.innerHTML = `
+            <div class="w-full h-full flex items-center justify-center text-[#3E2723]/50 font-serif-title text-2xl">
+              foto em breve
+            </div>
+          `;
+        });
+      });
     }
 
     function adicionarSacola(id) {
+      const prod = produtos.find(p => p.id === id);
+      if (!prod || !prod.disponivel) return;
       sacola[id] = (sacola[id] || 0) + 1;
       atualizarSacola();
     }
