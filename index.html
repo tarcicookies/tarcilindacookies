@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tarcilinda Cookies — Cardápio da Semana</title>
+  <title>tarcilinda cookies — cardápio da semana</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FDF8F5] text-[#3E2723] min-h-screen flex flex-col">
   <!-- Cabeçalho -->
   <header class="border-b border-[#3E2723]/15 bg-[#FDF8F5]">
     <div class="max-w-5xl mx-auto px-4 py-6 text-center">
-      <h1 class="text-3xl font-semibold tracking-tight">Tarcilinda Cookies</h1>
+      <h1 class="text-3xl font-semibold tracking-tight">tarcilinda cookies</h1>
       <p class="text-sm text-[#3E2723]/75 mt-1">
-        Cookies artesanais recheados (todos com toque de canela) • João Pessoa
+        cookies artesanais recheados • João Pessoa
       </p>
     </div>
   </header>
@@ -30,57 +30,50 @@
 
   <script>
     // Troque pelo seu WhatsApp com código do país + DDD + número (apenas números)
-    const WHATSAPP_NUMERO = "5583999999999";
+    const WHATSAPP_NUMERO = "5583981311407";
 
     // Para tirar um sabor da semana, mude disponivel para false
     const produtos = [
+       {
+        nome: "Chocochips",
+        descricao: "Massa tradicional com muitas gotas de chocolate.",
+        preco: "R$ 9,00",
+        foto: "Gemini_Generated_Image (5).jpg",
+        disponivel: true
+      },
       {
         nome: "Cacau Black",
-        descricao: "Massa de cacau black com toque de canela e recheio cremoso de chocolate branco.",
-        preco: "R$ 15,00",
+        descricao: "Massa de cacau black e recheio cremoso de chocolate branco.",
+        preco: "R$ 10,00",
         foto: "Gemini_Generated_Image.jpg",
         disponivel: true
       },
       {
         nome: "Nutella",
-        descricao: "Massa dourada com canela e gotas de chocolate, bem recheado com Nutella.",
+        descricao: "Massa tradicional com recheio cremoso de Nutella e finalizado com gotas de chocolate meio amargo.",
         preco: "R$ 15,00",
         foto: "Gemini_Generated_Image (1).jpg",
         disponivel: true
       },
       {
         nome: "Doce de Leite com Flor de Sal",
-        descricao: "Massa com canela, recheio cremoso de doce de leite e finalização com flor de sal.",
+        descricao: "Massa tradicional com recheio cremoso de doce de leite, finalizado com gotas de chocolate e flor de sal.",
         preco: "R$ 15,00",
         foto: "Gemini_Generated_Image (2).jpg",
         disponivel: false
       },
       {
         nome: "Maracujá",
-        descricao: "Massa de cacau black com canela, brigadeiro de maracujá e calda com sementes.",
+        descricao: "Massa de cacau black recheado com brigadeiro de maracujá e finalizado com gotas de chocolate meio amargo.",
         preco: "R$ 15,00",
         foto: "Gemini_Generated_Image (3).jpg",
         disponivel: true
       },
       {
         nome: "Ovomaltine",
-        descricao: "Massa com toque de canela, crocante de Ovomaltine e recheio cremoso.",
+        descricao: "Massa tradicional com recheio cremoso de Ovomaltine, finalizado com flocos e rocks.",
         preco: "R$ 15,00",
         foto: "Gemini_Generated_Image (4).jpg",
-        disponivel: true
-      },
-      {
-        nome: "Chocochips",
-        descricao: "Massa artesanal com toque de canela e gotas de chocolate.",
-        preco: "R$ 9,00",
-        foto: "Gemini_Generated_Image (5).jpg",
-        disponivel: true
-      },
-      {
-        nome: "Cookie na Lata",
-        descricao: "Massa artesanal com gotas de chocolate na lata.",
-        preco: "R$ 38,00",
-        foto: "Gemini_Generated_Image (6).jpg",
         disponivel: true
       },
       {
@@ -88,6 +81,13 @@
         descricao: "Massa com canela, biscoito Lotus Biscoff e recheio cremoso de speculoos.",
         preco: "R$ 17,00",
         foto: "Gemini_Generated_Image (7).jpg",
+        disponivel: true
+      },
+       {
+        nome: "Cookie na Lata",
+        descricao: "Massa tradicional recheada com 100g de Nutella cremosa e finalizado com gotas de chocolate na lata.",
+        preco: "R$ 38,00",
+        foto: "Gemini_Generated_Image (6).jpg",
         disponivel: true
       },
       {
