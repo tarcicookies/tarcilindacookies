@@ -5,154 +5,373 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>tarcilinda cookies — cardápio da semana</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-serif-title { font-family: 'Cormorant Garamond', Georgia, serif; }
+  </style>
 </head>
 <body class="bg-[#FDF8F5] text-[#3E2723] min-h-screen flex flex-col">
+
+  <!-- Faixa superior rosa -->
+  <div class="bg-[#F9E4E8] text-[#5C3A3F] text-xs py-2 px-4 text-center tracking-wide">
+    pedidos abertos • retirada ou entrega em joão pessoa • pagamento via pix
+  </div>
+
   <!-- Cabeçalho -->
-  <header class="border-b border-[#3E2723]/15 bg-[#FDF8F5]">
-    <div class="max-w-5xl mx-auto px-4 py-6 text-center">
-      <h1 class="text-3xl font-semibold tracking-tight">tarcilinda cookies</h1>
-      <p class="text-sm text-[#3E2723]/75 mt-1">
-        cookies artesanais recheados • João Pessoa
-      </p>
+  <header class="border-b border-[#3E2723]/10 bg-[#FDF8F5] sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="font-serif-title text-3xl font-semibold leading-none tracking-tight text-[#3E2723]">
+          tarcilinda cookies
+        </h1>
+        <p class="text-[11px] text-[#3E2723]/65 mt-1">• cardápio da semana</p>
+      </div>
+
+      <button
+        id="btn-sacola"
+        type="button"
+        class="bg-[#3E2723] hover:bg-[#5A3A34] text-[#FDF8F5] px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 transition-colors shadow-sm"
+      >
+        <span>sacola</span>
+        <span id="contador-sacola" class="bg-[#F9E4E8] text-[#3E2723] text-xs font-semibold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      </button>
     </div>
   </header>
 
+  <!-- Hero -->
+  <section class="max-w-3xl mx-auto px-4 pt-12 pb-6 text-center">
+    <p class="font-serif-title italic text-[#C58A94] text-xl">feitos artesanalmente em joão pessoa</p>
+    <h2 class="font-serif-title text-4xl sm:text-5xl font-semibold text-[#3E2723] mt-1 leading-tight">
+      escolha seus sabores favoritos da semana
+    </h2>
+    <p class="text-sm text-[#3E2723]/75 mt-3 max-w-xl mx-auto">
+      adicione à sacola e finalize direto no whatsapp — seu pedido já vai prontinho, só para confirmar o pix ♡
+    </p>
+    <p class="text-xs italic text-[#3E2723]/60 mt-2">
+      * todos os nossos cookies levam canela na receita.
+    </p>
+  </section>
+
+  <!-- Filtros de categoria -->
+  <nav class="max-w-6xl mx-auto px-4 pb-8 flex flex-wrap justify-center gap-2" id="filtros"></nav>
+
   <!-- Grade do Cardápio -->
-  <main class="max-w-5xl mx-auto px-4 py-10 flex-1 w-full">
-    <h2 class="text-2xl font-semibold mb-6 text-center">Cardápio da Semana</h2>
+  <main class="max-w-6xl mx-auto px-4 pb-16 flex-1 w-full">
     <div id="catalogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
   <!-- Rodapé -->
-  <footer class="border-t border-[#3E2723]/15 py-6 text-center text-sm text-[#3E2723]/70">
-    Encomendas via WhatsApp • Tarcilinda Cookies
+  <footer class="border-t border-[#3E2723]/10 py-6 text-center text-xs text-[#3E2723]/60">
+    encomendas via whatsapp • tarcilinda cookies
   </footer>
 
+  <!-- Gaveta da Sacola -->
+  <div id="modal-sacola" class="fixed inset-0 bg-black/40 z-50 hidden justify-end">
+    <div class="bg-[#FDF8F5] w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-[#3E2723]/10 flex items-center justify-between">
+        <h3 class="font-serif-title text-2xl font-semibold">sua sacola</h3>
+        <button id="fechar-sacola" type="button" class="text-sm text-[#3E2723]/70 hover:text-[#3E2723] px-2 py-1">fechar ✕</button>
+      </div>
+
+      <div id="lista-sacola" class="p-5 flex-1 overflow-y-auto space-y-4"></div>
+
+      <div class="p-5 border-t border-[#3E2723]/10 bg-white/60">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm text-[#3E2723]/75">total estimado</span>
+          <span id="total-sacola" class="text-xl font-semibold">R$ 0,00</span>
+        </div>
+        <button
+          id="finalizar-whatsapp"
+          type="button"
+          class="w-full bg-[#3E2723] hover:bg-[#5A3A34] text-[#FDF8F5] py-3 rounded-full text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          finalizar pedido no whatsapp
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Troque pelo seu WhatsApp com código do país + DDD + número (apenas números)
     const WHATSAPP_NUMERO = "5583981311407";
 
-    // Para tirar um sabor da semana, mude disponivel para false
+    const categorias = [
+      { id: "todos", label: "todos" },
+      { id: "tortas", label: "tortas inteiras" },
+      { id: "latas", label: "latas metalizadas" },
+      { id: "recheados", label: "recheados" },
+      { id: "tradicionais", label: "tradicionais" }
+    ];
+
+    // Se quiser tirar um sabor da semana, mude disponivel para false
     const produtos = [
-       {
-        nome: "Chocochips",
-        descricao: "Massa tradicional com muitas gotas de chocolate.",
-        preco: "R$ 9,00",
-        foto: "Gemini_Generated_Image (5).jpg",
+      {
+        id: "chocochips",
+        nome: "chocochips",
+        categoria: "tradicionais",
+        peso: "90g massa",
+        descricao: "massa tradicional de baunilha com muitas gotas de chocolate.",
+        preco: 9.00,
+        foto: "Gemini_Generated_Image (5).jpeg",
         disponivel: true
       },
       {
-        nome: "Cacau Black",
-        descricao: "Massa de cacau black e recheio cremoso de chocolate branco.",
-        preco: "R$ 10,00",
-        foto: "Gemini_Generated_Image.jpg",
+        id: "cacau-black",
+        nome: "cacau black",
+        categoria: "recheados",
+        peso: "90g massa + 20g chocolate branco",
+        descricao: "massa intensa de cacau black e recheio cremoso de chocolate branco.",
+        preco: 10.00,
+        foto: "Gemini_Generated_Image.jpeg",
         disponivel: true
       },
       {
-        nome: "Nutella",
-        descricao: "Massa tradicional com recheio cremoso de Nutella e finalizado com gotas de chocolate meio amargo.",
-        preco: "R$ 15,00",
-        foto: "Gemini_Generated_Image (1).jpg",
+        id: "maracuja",
+        nome: "maracujá",
+        categoria: "recheados",
+        peso: "90g massa + 30g recheio",
+        descricao: "massa intensa de cacau black recheada com brigadeiro de maracujá e gotas de chocolate meio amargo.",
+        preco: 15.00,
+        foto: "Gemini_Generated_Image (3).jpeg",
         disponivel: true
       },
       {
-        nome: "Doce de Leite com Flor de Sal",
-        descricao: "Massa tradicional com recheio cremoso de doce de leite, finalizado com gotas de chocolate e flor de sal.",
-        preco: "R$ 15,00",
-        foto: "Gemini_Generated_Image (2).jpg",
+        id: "nutella",
+        nome: "nutella",
+        categoria: "recheados",
+        peso: "90g massa + 30g recheio",
+        descricao: "massa tradicional com recheio cremoso de Nutella e gotas de chocolate meio amargo.",
+        preco: 15.00,
+        foto: "Gemini_Generated_Image (1).jpeg",
+        disponivel: true
+      },
+      {
+        id: "doce-de-leite",
+        nome: "doce de leite com flor de sal",
+        categoria: "recheados",
+        peso: "90g massa + 30g recheio",
+        descricao: "massa tradicional com recheio cremoso de doce de leite, gotas de chocolate e flor de sal.",
+        preco: 15.00,
+        foto: "Gemini_Generated_Image (2).jpeg",
         disponivel: false
       },
       {
-        nome: "Maracujá",
-        descricao: "Massa de cacau black recheado com brigadeiro de maracujá e finalizado com gotas de chocolate meio amargo.",
-        preco: "R$ 15,00",
-        foto: "Gemini_Generated_Image (3).jpg",
+        id: "ovomaltine",
+        nome: "ovomaltine",
+        categoria: "recheados",
+        peso: "90g massa + 30g recheio",
+        descricao: "massa tradicional com recheio cremoso de Ovomaltine, finalizado com flocos e rocks.",
+        preco: 15.00,
+        foto: "Gemini_Generated_Image (4).jpeg",
         disponivel: true
       },
       {
-        nome: "Ovomaltine",
-        descricao: "Massa tradicional com recheio cremoso de Ovomaltine, finalizado com flocos e rocks.",
-        preco: "R$ 15,00",
-        foto: "Gemini_Generated_Image (4).jpg",
+        id: "biscoff",
+        nome: "biscoff",
+        categoria: "recheados",
+        peso: "90g massa + 30g recheio",
+        descricao: "massa com canela, recheio cremoso de biscoff, finalizado com flor de sal e biscoito lotus.",
+        preco: 17.00,
+        foto: "Gemini_Generated_Image (7).jpeg",
         disponivel: true
       },
       {
-        nome: "Biscoff",
-        descricao: "Massa com canela, biscoito Lotus Biscoff e recheio cremoso de speculoos.",
-        preco: "R$ 17,00",
-        foto: "Gemini_Generated_Image (7).jpg",
-        disponivel: true
-      },
-       {
-        nome: "Cookie na Lata",
-        descricao: "Massa tradicional recheada com 100g de Nutella cremosa e finalizado com gotas de chocolate na lata.",
-        preco: "R$ 38,00",
-        foto: "Gemini_Generated_Image (6).jpg",
+        id: "cookie-lata",
+        nome: "cookie na lata",
+        categoria: "latas",
+        peso: "recheada c/ 100g nutella",
+        descricao: "massa tradicional recheada com 100g de Nutella cremosa e gotas de chocolate, na lata metalizada.",
+        preco: 38.00,
+        foto: "Gemini_Generated_Image (6).jpeg",
         disponivel: true
       },
       {
-        nome: "Torta Cookie de Nutella (20 cm)",
-        descricao: "Massa artesanal com canela (~700g) e recheio generoso de Nutella (~400g). Sob encomenda.",
-        preco: "R$ 115,00",
-        foto: "Gemini_Generated_Image_3833391d9ae09501.jpg",
+        id: "torta-nutella",
+        nome: "torta cookie de nutella (20 cm)",
+        categoria: "tortas",
+        peso: "~700g massa + 400g nutella",
+        descricao: "massa tradicional e recheio generoso de Nutella. sob encomenda.",
+        preco: 115.00,
+        foto: ,
         disponivel: true
       }
     ];
 
-    const container = document.getElementById("catalogo");
+    let categoriaAtiva = "todos";
+    let sacola = {};
 
-    container.innerHTML = produtos.map((item) => {
-      const mensagem = encodeURIComponent(`Olá! Gostaria de encomendar: ${item.nome} (${item.preco})`);
-      const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${mensagem}`;
-      const fotoCodificada = encodeURI(item.foto);
+    const formatarPreco = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-      return `
-        <article class="bg-[#FDF8F5] rounded-2xl overflow-hidden shadow-sm border border-[#3E2723]/15 flex flex-col ${item.disponivel ? "" : "opacity-65"}">
-          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#EFE6DF]">
+    
+    function fallbackImagem(img, nomeOriginal) {
+      if (!img.dataset.tentouJpeg && nomeOriginal.endsWith(".jpg")) {
+        img.dataset.tentouJpeg = "true";
+        img.src = encodeURI(nomeOriginal.replace(/\.jpg$/i, ".jpeg"));
+      } else {
+        img.parentElement.innerHTML = `
+          <div class="w-full h-full flex items-center justify-center text-[#3E2723]/50 font-serif-title text-2xl">
+            foto em breve
+          </div>
+        `;
+      }
+    }
+
+    function renderFiltros() {
+      const nav = document.getElementById("filtros");
+      nav.innerHTML = categorias.map(cat => `
+        <button
+          type="button"
+          onclick="selecionarCategoria('${cat.id}')"
+          class="px-4 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+            categoriaAtiva === cat.id
+              ? "bg-[#3E2723] text-[#FDF8F5] border-[#3E2723]"
+              : "bg-white/70 text-[#3E2723]/80 border-[#3E2723]/15 hover:border-[#3E2723]/40"
+          }"
+        >
+          ${cat.label}
+        </button>
+      `).join("");
+    }
+
+    function selecionarCategoria(id) {
+      categoriaAtiva = id;
+      renderFiltros();
+      renderCatalogo();
+    }
+
+    function renderCatalogo() {
+      const container = document.getElementById("catalogo");
+      const lista = categoriaAtiva === "todos"
+        ? produtos
+        : produtos.filter(p => p.categoria === categoriaAtiva);
+
+      container.innerHTML = lista.map(item => `
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#3E2723]/10 flex flex-col ${item.disponivel ? "" : "opacity-65"}">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F5EFEA]">
             <img
-              src="${fotoCodificada}"
+              src="${encodeURI(item.foto)}"
               alt="${item.nome}"
               loading="lazy"
+              onerror='fallbackImagem(this, "${item.foto}")'
               class="w-full h-full object-cover ${item.disponivel ? "" : "grayscale"}"
             />
+            <span class="absolute top-3 left-3 bg-[#FDF8F5]/95 text-[#3E2723] text-[11px] font-medium px-2.5 py-1 rounded-full shadow-sm">
+              ${item.peso}
+            </span>
             ${!item.disponivel ? `
-              <span class="absolute top-3 left-3 bg-[#3E2723]/90 text-[#FDF8F5] text-xs font-medium px-3 py-1 rounded-full">
-                Indisponível nesta semana
+              <span class="absolute bottom-3 left-3 bg-[#3E2723]/90 text-[#FDF8F5] text-[11px] font-medium px-3 py-1 rounded-full">
+                indisponível na semana
               </span>
             ` : ""}
           </div>
 
-          <div class="p-4 flex flex-col flex-1 justify-between">
+          <div class="p-5 flex flex-col flex-1 justify-between">
             <div>
-              <div class="flex items-start justify-between gap-2 mb-1">
-                <h3 class="font-semibold text-lg leading-tight">${item.nome}</h3>
-                <span class="font-semibold whitespace-nowrap">${item.preco}</span>
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <h3 class="font-serif-title text-2xl font-semibold leading-tight text-[#3E2723]">${item.nome}</h3>
+                <span class="font-semibold text-sm whitespace-nowrap pt-1">${formatarPreco(item.preco)}</span>
               </div>
-              <p class="text-sm text-[#3E2723]/75 mb-4">${item.descricao}</p>
+              <p class="text-xs text-[#3E2723]/70 leading-relaxed mb-5">${item.descricao}</p>
             </div>
 
             ${item.disponivel ? `
-              <a
-                href="${linkWhats}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full text-center bg-[#3E2723] hover:bg-[#5A3A34] text-[#FDF8F5] text-sm font-medium py-2.5 px-4 rounded-xl transition-colors"
+              <button
+                type="button"
+                onclick="adicionarSacola('${item.id}')"
+                class="w-full bg-[#3E2723] hover:bg-[#5A3A34] text-[#FDF8F5] text-xs font-medium py-2.5 rounded-full transition-colors"
               >
-                Pedir no WhatsApp
-              </a>
+                adicionar à sacola
+              </button>
             ` : `
               <button
                 type="button"
                 disabled
-                class="w-full text-center bg-[#3E2723]/20 text-[#3E2723]/60 text-sm font-medium py-2.5 px-4 rounded-xl cursor-not-allowed"
+                class="w-full bg-[#3E2723]/15 text-[#3E2723]/55 text-xs font-medium py-2.5 rounded-full cursor-not-allowed"
               >
-                Fora da fornada da semana
+                fora da fornada da semana
               </button>
             `}
           </div>
         </article>
-      `;
-    }).join("");
+      `).join("");
+    }
+
+    function adicionarSacola(id) {
+      sacola[id] = (sacola[id] || 0) + 1;
+      atualizarSacola();
+    }
+
+    function alterarQtd(id, delta) {
+      if (!sacola[id]) return;
+      sacola[id] += delta;
+      if (sacola[id] <= 0) delete sacola[id];
+      atualizarSacola();
+    }
+
+    function atualizarSacola() {
+      const totalItens = Object.values(sacola).reduce((a, b) => a + b, 0);
+      document.getElementById("contador-sacola").textContent = totalItens;
+
+      const lista = document.getElementById("lista-sacola");
+      const btnFinalizar = document.getElementById("finalizar-whatsapp");
+      const entries = Object.entries(sacola);
+
+      if (entries.length === 0) {
+        lista.innerHTML = `<p class="text-sm text-[#3E2723]/60 text-center py-10">sua sacola está vazia ♡</p>`;
+        document.getElementById("total-sacola").textContent = "R$ 0,00";
+        btnFinalizar.disabled = true;
+        return;
+      }
+
+      let total = 0;
+      lista.innerHTML = entries.map(([id, qtd]) => {
+        const prod = produtos.find(p => p.id === id);
+        const subtotal = prod.preco * qtd;
+        total += subtotal;
+        return `
+          <div class="flex items-center justify-between gap-3 border-b border-[#3E2723]/10 pb-3">
+            <div>
+              <p class="font-medium text-sm">${prod.nome}</p>
+              <p class="text-xs text-[#3E2723]/65">${formatarPreco(prod.preco)} cada</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="alterarQtd('${id}', -1)" class="w-7 h-7 rounded-full border border-[#3E2723]/20 text-sm">−</button>
+              <span class="text-sm font-medium w-4 text-center">${qtd}</span>
+              <button type="button" onclick="alterarQtd('${id}', 1)" class="w-7 h-7 rounded-full border border-[#3E2723]/20 text-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("total-sacola").textContent = formatarPreco(total);
+      btnFinalizar.disabled = false;
+    }
+
+    document.getElementById("btn-sacola").onclick = () => {
+      document.getElementById("modal-sacola").classList.remove("hidden");
+      document.getElementById("modal-sacola").classList.add("flex");
+    };
+
+    document.getElementById("fechar-sacola").onclick = () => {
+      document.getElementById("modal-sacola").classList.add("hidden");
+      document.getElementById("modal-sacola").classList.remove("flex");
+    };
+
+    document.getElementById("finalizar-whatsapp").onclick = () => {
+      const linhas = Object.entries(sacola).map(([id, qtd]) => {
+        const p = produtos.find(item => item.id === id);
+        return `• ${qtd}x ${p.nome} (${formatarPreco(p.preco * qtd)})`;
+      });
+      const total = document.getElementById("total-sacola").textContent;
+      const texto = `Olá! Gostaria de fazer o seguinte pedido da Tarcilinda Cookies:\n\n${linhas.join("\n")}\n\nTotal: ${total}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`, "_blank");
+    };
+
+    renderFiltros();
+    renderCatalogo();
+    atualizarSacola();
   </script>
 </body>
 </html>
